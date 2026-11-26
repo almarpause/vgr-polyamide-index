@@ -43,7 +43,7 @@ at live market (spot) rates** (`open.er-api.com`, free, no key — *not* the par
 `fx_rates.csv`), and ranks the world against the Spanish anchor.
 
 ```
-Parser Zara (weekly)            Polyamide Index (monthly, 20th)
+Parser Zara (weekly)            Polyamide Index (quarterly: 2nd Mon Feb/May/Aug/Nov)
   master.sqlite  ──────────►  build_index.py   → data.json     (DB + live spot FX, EUR)
                               build_dashboard.py → dashboard.html
                               email_report.py   → emails summary + attaches dashboard
@@ -96,7 +96,7 @@ See **CHEATSHEET.md** for every command and flag.
 
 ---
 
-## Scheduling — the 20th of every month
+## Scheduling — quarterly, 2nd Monday of Feb/May/Aug/Nov
 
 Windows Task Scheduler, mirroring the parser's approach.
 
@@ -104,16 +104,17 @@ Windows Task Scheduler, mirroring the parser's approach.
 # from an ELEVATED (Run as administrator) PowerShell — creates a SYSTEM task
 powershell -ExecutionPolicy Bypass -File schedule\register_schedule.ps1
 
-# or run under your own account (prompts for your password)
+# or run under your own account (interactive token, no stored password)
 powershell -ExecutionPolicy Bypass -File schedule\register_schedule.ps1 -CurrentUser
 
 powershell -ExecutionPolicy Bypass -File schedule\unregister_schedule.ps1   # remove
-schtasks /Run /TN PolyamideIndexMonthly                                      # trigger now (sends!)
+schtasks /Run /TN PolyamideIndexQuarterly                                    # trigger now (sends!)
 ```
 
-The task **`PolyamideIndexMonthly`** fires on **day 20 at 07:00**, runs `run_monthly.py`, and
-logs to `logs\task_*.log`. It reads whatever the newest Parser Zara run in the DB is (the
-scraper runs weekly on Mondays), so the 20th always sees fresh data.
+The task **`PolyamideIndexQuarterly`** fires on the **2nd Monday of February, May, August and
+November at 07:00**, runs `run_monthly.py`, and logs to `logs\task_*.log`. It reads whatever the
+newest Parser Zara run in the DB is (the scraper runs weekly on Mondays), so each quarterly run
+sees fresh data. The always-on website refresh (daily, FX-driven) is a separate task.
 
 ---
 

@@ -41,18 +41,19 @@ HTML summary in the body, `dashboard.html` attached. SMTP is **reused from Parse
 
 ---
 
-## Schedule — 20th of every month, 07:00
+## Schedule — quarterly: 2nd Monday of Feb/May/Aug/Nov, 07:00
 ```powershell
 # ELEVATED PowerShell (Run as administrator) → SYSTEM task, unattended:
 powershell -ExecutionPolicy Bypass -File schedule\register_schedule.ps1
-# ...or under your own account (prompts for your Windows password):
+# ...or under your own account (interactive token, no stored password):
 powershell -ExecutionPolicy Bypass -File schedule\register_schedule.ps1 -CurrentUser
 
 powershell -ExecutionPolicy Bypass -File schedule\unregister_schedule.ps1   # remove
-schtasks /Query /TN PolyamideIndexMonthly /V /FO LIST                       # inspect
-schtasks /Run   /TN PolyamideIndexMonthly                                   # run now (BUILDS + SENDS)
+schtasks /Query /TN PolyamideIndexQuarterly /V /FO LIST                     # inspect
+schtasks /Run   /TN PolyamideIndexQuarterly                                 # run now (BUILDS + SENDS)
 ```
-Task name **`PolyamideIndexMonthly`**. Logs: `logs\task_*.log` and `logs\run_<YYYY-MM>.log`.
+Task name **`PolyamideIndexQuarterly`**. Logs: `logs\task_*.log` and `logs\run_<YYYY-MM>.log`.
+(The daily, FX-driven website refresh is a separate task and stays daily.)
 
 ---
 

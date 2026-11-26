@@ -1,7 +1,12 @@
-# Remove the Polyamide Index monthly scheduled task.
+# Remove the Polyamide Index report scheduled task(s).
 #   powershell -ExecutionPolicy Bypass -File unregister_schedule.ps1
-$ErrorActionPreference = "Stop"
-$task = "PolyamideIndexMonthly"
-schtasks /Delete /TN $task /F
-if ($LASTEXITCODE -eq 0) { Write-Host "Deleted '$task'." }
-else { Write-Warning "Delete failed (exit $LASTEXITCODE). Task may not exist, or you need an elevated shell for a SYSTEM task." }
+# Deletes the current quarterly task and, if present, the retired monthly one.
+$ErrorActionPreference = "Continue"
+foreach ($task in @("PolyamideIndexQuarterly","PolyamideIndexMonthly")) {
+  schtasks /Query /TN $task >$null 2>&1
+  if ($LASTEXITCODE -eq 0) {
+    schtasks /Delete /TN $task /F
+    if ($LASTEXITCODE -eq 0) { Write-Host "Deleted '$task'." }
+    else { Write-Warning "Delete of '$task' failed (exit $LASTEXITCODE). You may need an elevated shell for a SYSTEM task." }
+  }
+}

@@ -2,7 +2,8 @@
 
 One shared run: build the dataset from the latest Zara snapshot, render the
 dashboard, then email it to the configured recipients. This is what the Windows
-scheduled task fires on the 20th of every month.
+scheduled task fires on the 2nd Monday of February, May, August and November
+(quarterly). The daily FX-driven website refresh is a separate task.
 
     python run_monthly.py               # full run, sends the email
     python run_monthly.py --dry-run     # build everything, print the email, send nothing

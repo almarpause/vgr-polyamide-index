@@ -1,5 +1,5 @@
 @echo off
-REM Wrapper the Windows scheduled task calls on the 20th of every month.
+REM Wrapper the Windows scheduled task calls on the 2nd Monday of Feb/May/Aug/Nov.
 REM Sets the working dir to the project root, runs the pipeline, tees output to a log.
 setlocal
 REM project root = parent of this schedule\ folder

@@ -206,5 +206,6 @@ refreshes while your computer is on.
 - GitHub Pages serves the JSON with permissive CORS, so Lovable can `fetch()` it.
 - The cloud build uses **only the Python standard library** (no `requirements`),
   so the Action is fast and has nothing to break on install.
-- The monthly **email** on the 20th is separate and still runs from your PC — the
-  website is the daily, always-on view; the email is the monthly push.
+- The **report email** (quarterly: 2nd Monday of Feb/May/Aug/Nov) is separate and
+  still runs from your PC — the website is the daily, always-on view; the email is
+  the quarterly push.
